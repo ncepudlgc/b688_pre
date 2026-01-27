@@ -1,0 +1,19 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "chancegame", "chancegame.csproj", "{DAE4A5C2-4175-43C6-8D74-64C36B11F08A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DAE4A5C2-4175-43C6-8D74-64C36B11F08A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DAE4A5C2-4175-43C6-8D74-64C36B11F08A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DAE4A5C2-4175-43C6-8D74-64C36B11F08A}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{DAE4A5C2-4175-43C6-8D74-64C36B11F08A}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{DAE4A5C2-4175-43C6-8D74-64C36B11F08A}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{DAE4A5C2-4175-43C6-8D74-64C36B11F08A}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal

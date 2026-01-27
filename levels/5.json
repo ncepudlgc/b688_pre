@@ -1,0 +1,346 @@
+{
+  "Entities": [
+    {
+      "Alignment": "player",
+      "CoreType": "manual",
+      "Positions": [
+        [0.0, 0.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["player", "activation", "activate"],
+          "Effects": {
+            "player": {
+              "upgrade": {
+                "gain_upgrade_choice": {
+                  "value": 0.95
+                },
+                "gain_free_upgrade": {
+                  "value": 0.15
+                }
+              },
+              "power": {
+                "multiply_power": {
+                  "value": 0.4
+                }
+              }
+            },
+            "friendly": {
+              "damage": {
+                "increase_damage": {
+                  "value": 0.3
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["boss", "damage", "attack"],
+          "Effects": {
+            "player": {
+              "evasion": {
+                "increase_evasion": {
+                  "value": 0.55
+                }
+              },
+              "health": {
+                "multiply_health": {
+                  "value": 0.3
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Alignment": "boss",
+      "CoreType": "auto",
+      "Positions": [
+        [0.0, -200.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["boss", "activation", "activate"],
+          "Effects": {
+            "boss": {
+              "activation": {
+                "activate": {
+                  "value": 0.65
+                }
+              },
+              "damage": {
+                "attack": {
+                  "value": 0.55
+                },
+                "stun": {
+                  "value": 0.35
+                }
+              },
+              "spawn": {
+                "spawn_enemy": {
+                  "value": 0.3
+                },
+                "spawn_neutral": {
+                  "value": 0.15
+                }
+              },
+              "movement": {
+                "push": {
+                  "value": 0.25
+                }
+              }
+            },
+            "enemy": {
+              "power": {
+                "increase_power": {
+                  "value": 0.4
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["player", "damage", "attack"],
+          "Effects": {
+            "boss": {
+              "health": {
+                "increase_health": {
+                  "value": 0.25
+                }
+              },
+              "critical": {
+                "increase_critical": {
+                  "value": 0.35
+                }
+              }
+            },
+            "player": {
+              "power": {
+                "decrease_power": {
+                  "value": 0.2
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Alignment": "enemy",
+      "CoreType": "auto",
+      "Positions": [
+        [200.0, 200.0],
+        [-200.0, 200.0],
+        [200.0, -200.0],
+        [-200.0, -200.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["enemy", "activation", "activate"],
+          "Effects": {
+            "enemy": {
+              "activation": {
+                "activate": {
+                  "value": 0.4
+                }
+              },
+              "movement": {
+                "move": {
+                  "value": 0.75
+                },
+                "pull": {
+                  "value": 0.2
+                }
+              },
+              "damage": {
+                "attack": {
+                  "value": 0.35
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["player", "entity", "touch"],
+          "Effects": {
+            "enemy": {
+              "upgrade": {
+                "gain_random_upgrade": {
+                  "value": 0.35
+                }
+              },
+              "health": {
+                "increase_health": {
+                  "value": 0.25
+                }
+              }
+            },
+            "player": {
+              "power": {
+                "decrease_power": {
+                  "value": 0.45
+                }
+              },
+              "money": {
+                "decrease_money": {
+                  "value": 0.3
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["friendly", "damage", "attack"],
+          "Effects": {
+            "enemy": {
+              "evasion": {
+                "increase_evasion": {
+                  "value": 0.4
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Alignment": "friendly",
+      "CoreType": "auto",
+      "Positions": [
+        [100.0, 100.0],
+        [-100.0, 100.0],
+        [100.0, -100.0],
+        [-100.0, -100.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["friendly", "activation", "activate"],
+          "Effects": {
+            "friendly": {
+              "life": {
+                "gain_life": {
+                  "value": 0.5
+                }
+              },
+              "activation": {
+                "activate": {
+                  "value": 0.65
+                }
+              }
+            },
+            "player": {
+              "evasion": {
+                "multiply_evasion": {
+                  "value": 0.6
+                }
+              },
+              "health": {
+                "increase_health": {
+                  "value": 0.5
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["enemy", "entity", "touch"],
+          "Effects": {
+            "friendly": {
+              "damage": {
+                "attack": {
+                  "value": 0.7
+                },
+                "stun": {
+                  "value": 0.3
+                }
+              },
+              "critical": {
+                "increase_critical": {
+                  "value": 0.4
+                }
+              }
+            },
+            "enemy": {
+              "health": {
+                "decrease_health": {
+                  "value": 0.5
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["player", "activation", "activate"],
+          "Effects": {
+            "friendly": {
+              "power": {
+                "increase_power": {
+                  "value": 0.7
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Alignment": "neutral",
+      "CoreType": "basic",
+      "Positions": [
+        [300.0, 0.0],
+        [-300.0, 0.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["neutral", "entity", "touch"],
+          "Effects": {
+            "player": {
+              "progress": {
+                "increase_progress": {
+                  "value": 0.85
+                }
+              },
+              "money": {
+                "multiply_money": {
+                  "value": 0.4
+                }
+              }
+            },
+            "enemy": {
+              "evasion": {
+                "decrease_evasion": {
+                  "value": 0.5
+                }
+              },
+              "movement": {
+                "decrease_movement": {
+                  "value": 0.35
+                }
+              }
+            },
+            "boss": {
+              "critical": {
+                "decrease_critical": {
+                  "value": 0.25
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["boss", "activation", "activate"],
+          "Effects": {
+            "neutral": {
+              "movement": {
+                "increase_movement": {
+                  "value": 0.55
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+} 

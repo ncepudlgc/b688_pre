@@ -1,0 +1,17 @@
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\bin\Debug\chancegame.deps.json
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\bin\Debug\chancegame.runtimeconfig.json
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\bin\Debug\chancegame.dll
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\bin\Debug\chancegame.pdb
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\bin\Debug\GodotSharp.dll
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\bin\Debug\GodotSharpEditor.dll
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\obj\Debug\chancegame.csproj.AssemblyReference.cache
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\obj\Debug\chancegame.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\obj\Debug\chancegame.AssemblyInfoInputs.cache
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\obj\Debug\chancegame.AssemblyInfo.cs
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\obj\Debug\chancegame.csproj.CoreCompileInputs.cache
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\obj\Debug\chancegame.csproj.Up2Date
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\obj\Debug\chancegame.dll
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\obj\Debug\refint\chancegame.dll
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\obj\Debug\chancegame.pdb
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\obj\Debug\chancegame.genruntimeconfig.cache
+C:\Users\Peter Sargent\Documents\Games\chancegame\.godot\mono\temp\obj\Debug\ref\chancegame.dll

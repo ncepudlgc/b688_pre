@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1d82jn2rs4ts"]
+
+[ext_resource type="Script" uid="uid://jk7dnxe2ov0m" path="res://CoreBasic.cs" id="1_wc8gd"]
+
+[node name="core" type="Polygon2D"]
+color = Color(0.25098, 0.25098, 0.25098, 1)
+offset = Vector2(-10, -10)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 20, 0, 20)
+script = ExtResource("1_wc8gd")
+
+[node name="alignment" type="Polygon2D" parent="."]
+position = Vector2(9.53674e-06, 0)
+polygon = PackedVector2Array(-2.00001, -2, 1.99999, -2, 1.99999, 2, -2.00001, 2)

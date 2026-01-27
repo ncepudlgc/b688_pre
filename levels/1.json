@@ -1,0 +1,51 @@
+{
+  "Entities": [
+    {
+      "Alignment": "player",
+      "CoreType": "manual",
+      "Positions": [
+        [0.0, 0.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["player", "activation", "activate"],
+          "Effects": {
+            "player": {
+              "upgrade": {
+                "gain_upgrade_choice": {
+                  "value": 0.5
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Alignment": "enemy",
+      "CoreType": "auto",
+      "Positions": [
+        [100.0, 50.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["enemy", "activation", "activate"],
+          "Effects": {
+            "enemy": {
+              "activation": {
+                "activate": {
+                  "value": 0.5
+                }
+              },
+              "upgrade": {
+                "gain_upgrade_choice": {
+                  "value": 0.2
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+} 

@@ -1,0 +1,219 @@
+{
+  "Entities": [
+    {
+      "Alignment": "player",
+      "CoreType": "manual",
+      "Positions": [
+        [0.0, 0.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["player", "activation", "activate"],
+          "Effects": {
+            "player": {
+              "upgrade": {
+                "gain_upgrade_choice": {
+                  "value": 0.75
+                }
+              },
+              "critical": {
+                "increase_critical": {
+                  "value": 0.3
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["boss", "entity", "touch"],
+          "Effects": {
+            "player": {
+              "money": {
+                "multiply_money": {
+                  "value": 0.4
+                }
+              },
+              "health": {
+                "decrease_health": {
+                  "value": 0.6
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Alignment": "boss",
+      "CoreType": "auto",
+      "Positions": [
+        [300.0, 0.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["boss", "activation", "activate"],
+          "Effects": {
+            "boss": {
+              "activation": {
+                "activate": {
+                  "value": 0.55
+                }
+              },
+              "damage": {
+                "attack": {
+                  "value": 0.45
+                },
+                "stun": {
+                  "value": 0.25
+                }
+              },
+              "spawn": {
+                "spawn_enemy": {
+                  "value": 0.2
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["player", "activation", "activate"],
+          "Effects": {
+            "boss": {
+              "health": {
+                "increase_health": {
+                  "value": 0.35
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Alignment": "enemy",
+      "CoreType": "basic",
+      "Positions": [
+        [100.0, 100.0],
+        [-100.0, 100.0],
+        [100.0, -100.0],
+        [-100.0, -100.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["boss", "activation", "activate"],
+          "Effects": {
+            "enemy": {
+              "activation": {
+                "activate": {
+                  "value": 0.25
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["enemy", "activation", "activate"],
+          "Effects": {
+            "enemy": {
+              "movement": {
+                "move": {
+                  "value": 1.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["player", "entity", "touch"],
+          "Effects": {
+            "enemy": {
+              "upgrade": {
+                "gain_random_upgrade": {
+                  "value": 0.3
+                }
+              }
+            },
+            "player": {
+              "power": {
+                "decrease_power": {
+                  "value": 0.5
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Alignment": "friendly",
+      "CoreType": "manual",
+      "Positions": [
+        [0.0, -100.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["friendly", "activation", "activate"],
+          "Effects": {
+            "friendly": {
+              "life": {
+                "gain_life": {
+                  "value": 0.4
+                }
+              }
+            },
+            "player": {
+              "evasion": {
+                "multiply_evasion": {
+                  "value": 0.55
+                }
+              }
+            }
+          }
+        },
+        {
+          "Trigger": ["enemy", "entity", "touch"],
+          "Effects": {
+            "friendly": {
+              "damage": {
+                "attack": {
+                  "value": 0.65
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Alignment": "neutral",
+      "CoreType": "auto",
+      "Positions": [
+        [0.0, -150.0],
+        [150.0, 0.0],
+        [0.0, 150.0],
+        [-150.0, 0.0]
+      ],
+      "Chances": [
+        {
+          "Trigger": ["neutral", "entity", "touch"],
+          "Effects": {
+            "player": {
+              "progress": {
+                "increase_progress": {
+                  "value": 0.8
+                }
+              }
+            },
+            "enemy": {
+              "evasion": {
+                "decrease_evasion": {
+                  "value": 0.45
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+} 

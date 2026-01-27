@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://l6bjh445lsso"]
+
+[ext_resource type="Script" uid="uid://bpkm7wotpnqhf" path="res://TriggerLine.cs" id="1_hvmnl"]
+
+[node name="trigger_line" type="Line2D"]
+z_index = -1
+width = 2.0
+default_color = Color(1, 0.941176, 1, 1)
+script = ExtResource("1_hvmnl")

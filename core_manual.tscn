@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://5djmh66llygp"]
+
+[ext_resource type="Script" uid="uid://cj0xgf4oksf28" path="res://CoreManual.cs" id="1_e745y"]
+
+[node name="core" type="Polygon2D"]
+color = Color(0.25098, 0.25098, 0.25098, 1)
+offset = Vector2(-10, -10)
+polygon = PackedVector2Array(0, 0, 0, 20, 20, 20, 20, 0)
+script = ExtResource("1_e745y")
+
+[node name="alignment" type="ColorRect" parent="."]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+pivot_offset = Vector2(8, 8)
+
+[node name="activator_left" type="Polygon2D" parent="."]
+position = Vector2(9.53674e-06, 0)
+rotation = -1.5708
+color = Color(0.752941, 0.752941, 0.752941, 1)
+polygon = PackedVector2Array(-9.99994, -18, 10.0001, -18, 10.0001, -14, -9.99995, -14)
+
+[node name="activator_right" type="Polygon2D" parent="."]
+position = Vector2(9.53674e-06, 0)
+rotation = 1.5708
+color = Color(0.752941, 0.752941, 0.752941, 1)
+polygon = PackedVector2Array(-10.0001, -18, 9.99994, -18, 9.99995, -14, -10.0001, -14)
+
+[connection signal="gui_input" from="alignment" to="." method="_on_center_gui_input"]

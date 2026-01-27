@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bpjhk5fjaeiqn"]
+
+[node name="shape_event" type="Node2D"]
+texture_filter = 1
+
+[node name="trigger" type="Node2D" parent="."]
+
+[node name="shape_trigger_action" type="Polygon2D" parent="trigger"]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-8, -2, 0, -2, 0, 2, -8, 2)
+
+[node name="shape_trigger_alignment" type="Polygon2D" parent="trigger"]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-13, -2, -11, -2, -11, 2, -13, 2)
+
+[node name="effect" type="Node2D" parent="."]
+
+[node name="shape_effect_action" type="Polygon2D" parent="effect"]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(0, -4, 8, -4, 8, 4, 0, 4)
+
+[node name="shape_effect_alignment" type="Polygon2D" parent="effect"]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-5, -6, -3, -6, -3, 6, -5, 6)

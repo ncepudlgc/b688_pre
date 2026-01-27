@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://eqjaia3oi4wi"]
+
+[ext_resource type="Script" uid="uid://dnqnfb7rrfhs1" path="res://CoreAuto.cs" id="1_14exi"]
+
+[node name="core" type="Polygon2D"]
+color = Color(0.25098, 0.25098, 0.25098, 1)
+offset = Vector2(-10, -10)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 20, 0, 20)
+script = ExtResource("1_14exi")
+
+[node name="alignment" type="Polygon2D" parent="."]
+position = Vector2(9.53674e-06, 0)
+polygon = PackedVector2Array(-4.00001, -4, 3.99999, -4, 3.99999, 4, -4.00001, 4)
+
+[node name="activator_left" type="Polygon2D" parent="."]
+position = Vector2(9.53674e-06, 0)
+color = Color(0.752941, 0.752941, 0.752941, 1)
+polygon = PackedVector2Array(3.99999, -4, 7.99999, -4, 7.99999, 4, 3.99999, 4)
+
+[node name="activator_right" type="Polygon2D" parent="."]
+position = Vector2(9.53674e-06, 0)
+rotation = 1.5708
+color = Color(0.752941, 0.752941, 0.752941, 1)
+polygon = PackedVector2Array(-3.99999, 4.00002, 4.00001, 3.99999, 4.00003, 8, -3.99997, 8.00002)
+
+[node name="Timer" type="Timer" parent="."]
+process_callback = 0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

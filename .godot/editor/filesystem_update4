@@ -1,0 +1,14 @@
+res://main.tscn
+res://trigger_line.tscn
+res://core_manual.tscn
+res://core_basic.tscn
+res://core_auto.tscn
+res://shape_event.tscn
+res://upgrade_option_attribute.tscn
+res://upgrade_option_chance.tscn
+res://CoreAuto.cs
+res://TriggerLine.cs
+res://CoreManual.cs
+res://Entity.cs
+res://CoreBasic.cs
+res://Global.cs

@@ -1,0 +1,56 @@
+[gd_scene load_steps=4 format=3 uid="uid://cdq11rqr4kv5c"]
+
+[ext_resource type="FontFile" uid="uid://bj6ryc0d2s0e7" path="res://resources/pixel.ttf" id="1_u1id7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g03mq"]
+font = ExtResource("1_u1id7")
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_gyosv"]
+font = ExtResource("1_u1id7")
+
+[node name="upgrade_option" type="ColorRect"]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -188.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.25098, 0.25098, 0.25098, 1)
+
+[node name="rect_unlock" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 11.0
+offset_right = 96.0
+offset_bottom = 71.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="label_unlock" type="Label" parent="."]
+layout_mode = 2
+offset_left = 40.0
+offset_top = 11.0
+offset_right = 96.0
+offset_bottom = 71.0
+size_flags_vertical = 6
+text = "category"
+label_settings = SubResource("LabelSettings_g03mq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="label_upgrade" type="Label" parent="."]
+modulate = Color(0.501961, 0.501961, 0.501961, 1)
+layout_mode = 0
+offset_top = 71.0
+offset_right = 60.0
+offset_bottom = 111.0
+rotation = 4.71239
+size_flags_vertical = 6
+text = "unlock"
+label_settings = SubResource("LabelSettings_gyosv")
+horizontal_alignment = 1
+vertical_alignment = 1
