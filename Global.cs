@@ -39,6 +39,14 @@ public partial class Global : Node
 	
 	public RandomNumberGenerator Rng = new RandomNumberGenerator();
 	
+	// Projectiles and NPCs
+	public List<Projectile> Projectiles { get; private set; } = new List<Projectile>();
+	public List<NPC> NPCs { get; private set; } = new List<NPC>();
+	
+	// Player hit counter
+	public int PlayerHitCount { get; private set; } = 0;
+	private Label hitCounterLabel;
+	
 	// Current level information
 	public int CurrentLevel { get; private set; } = 0;
 	
@@ -147,8 +155,95 @@ public partial class Global : Node
 		SceneUpgradeOptionAttribute = GD.Load<PackedScene>("res://upgrade_option_attribute.tscn");
 		SceneUpgradeOptionChance = GD.Load<PackedScene>("res://upgrade_option_chance.tscn");
 		
+		// Create hit counter label
+		hitCounterLabel = new Label();
+		hitCounterLabel.Text = "Hits: 0";
+		hitCounterLabel.Position = new Vector2(10, 10);
+		hitCounterLabel.AddThemeColorOverride("font_color", Colors.White);
+		_nodeMain.GetNode<Node2D>("UI").AddChild(hitCounterLabel);
+		
 		// Load level
 		LoadLevel(4);
+	}
+	
+	public override void _Process(double delta)
+	{
+		// Update projectiles and check collisions
+		UpdateProjectiles();
+		CheckProjectileCollisions();
+	}
+	
+	private void UpdateProjectiles()
+	{
+		// Remove destroyed projectiles
+		Projectiles.RemoveAll(p => !IsInstanceValid(p));
+	}
+	
+	private void CheckProjectileCollisions()
+	{
+		var projectilesToRemove = new List<Projectile>();
+		
+		foreach (var projectile in Projectiles)
+		{
+			if (!IsInstanceValid(projectile))
+			{
+				projectilesToRemove.Add(projectile);
+				continue;
+			}
+			
+			// Check collision with player
+			if (EntityNodes.ContainsKey("player"))
+			{
+				foreach (var player in EntityNodes["player"])
+				{
+					if (IsInstanceValid(player) && projectile.Owner != player)
+					{
+						var distance = projectile.Position.DistanceTo(player.Position);
+						if (distance < 20.0f) // Collision radius
+						{
+							// Player hit by projectile
+							PlayerHitCount++;
+							hitCounterLabel.Text = $"Hits: {PlayerHitCount}";
+							projectilesToRemove.Add(projectile);
+							break;
+						}
+					}
+				}
+			}
+			
+			// Check collision with NPCs
+			foreach (var npc in NPCs)
+			{
+				if (IsInstanceValid(npc) && projectile.Owner != npc)
+				{
+					var distance = projectile.Position.DistanceTo(npc.Position);
+					if (distance < 20.0f) // Collision radius
+					{
+						// NPC hit by projectile
+						npc.OnHitByProjectile();
+						projectilesToRemove.Add(projectile);
+						break;
+					}
+				}
+			}
+		}
+		
+		// Remove projectiles that hit something
+		foreach (var projectile in projectilesToRemove)
+		{
+			if (IsInstanceValid(projectile))
+			{
+				projectile.QueueFree();
+			}
+			Projectiles.Remove(projectile);
+		}
+	}
+	
+	public void SpawnProjectile(Vector2 position, Vector2 direction, Node2D owner)
+	{
+		var projectile = Projectile.Create(position, direction, owner);
+		_nodeMain.AddChild(projectile);
+		Projectiles.Add(projectile);
 	}
 	
 	public void LoadLevel(int levelNumber)
@@ -272,6 +367,9 @@ public partial class Global : Node
 			}
 			
 			GD.Print($"LOADED LEVEL {levelNumber} WITH {entityCount} ENTITIES");
+			
+			// Spawn NPCs in each room (one NPC per level for now)
+			SpawnNPCs();
 		}
 		catch (System.Text.Json.JsonException ex)
 		{
@@ -280,6 +378,29 @@ public partial class Global : Node
 		catch (Exception e)
 		{
 			GD.PushError($"ERROR LOADING LEVEL DATA: {e.Message}\n{e.StackTrace}");
+		}
+	}
+	
+	private void SpawnNPCs()
+	{
+		// Spawn NPCs on each level
+		// For simplicity, spawn 1-3 NPCs per level at random positions
+		var npcCount = Rng.RandiRange(1, 3);
+		var viewport = GetViewport();
+		if (viewport != null)
+		{
+			var viewportRect = viewport.GetVisibleRect();
+			for (int i = 0; i < npcCount; i++)
+			{
+				var npc = new NPC();
+				npc.SpriteIndex = (i % 3) + 1; // Cycle through npc_1, npc_2, npc_3
+				npc.Position = new Vector2(
+					Rng.RandfRange(100, viewportRect.Size.X - 100),
+					Rng.RandfRange(100, viewportRect.Size.Y - 100)
+				);
+				_nodeMain.AddChild(npc);
+				NPCs.Add(npc);
+			}
 		}
 	}
 	
@@ -469,6 +590,26 @@ public partial class Global : Node
 		{
 			EntityNodes[key].Clear();
 		}
+		
+		// Clear all projectiles when level switches
+		foreach (var projectile in Projectiles)
+		{
+			if (IsInstanceValid(projectile))
+			{
+				projectile.QueueFree();
+			}
+		}
+		Projectiles.Clear();
+		
+		// Clear all NPCs
+		foreach (var npc in NPCs)
+		{
+			if (IsInstanceValid(npc))
+			{
+				npc.QueueFree();
+			}
+		}
+		NPCs.Clear();
 		
 		SelectedEntity = null;
 	}
